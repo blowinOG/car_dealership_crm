@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-car_dealership_crm}
+      POSTGRES_USER: ${DB_USER:-crm_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme_db_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-crm_user} -d ${DB_NAME:-car_dealership_crm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - crm_net
+
+  server:
+    build:
+      context: ./server
+      dockerfile: ../docker/node/Dockerfile.server
+    container_name: crm_server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-car_dealership_crm}
+      DB_USER: ${DB_USER:-crm_user}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme_db_password}
+      JWT_SECRET: ${JWT_SECRET:-changeme_super_secret_access_key_32chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-changeme_super_secret_refresh_key_32chars}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      VIP_DEFAULT_THRESHOLD: ${VIP_DEFAULT_THRESHOLD:-3000000}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - crm_net
+
+  client:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile.client
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+    container_name: crm_client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+    networks:
+      - crm_net
+
+volumes:
+  pgdata:
+
+networks:
+  crm_net:
+    driver: bridge

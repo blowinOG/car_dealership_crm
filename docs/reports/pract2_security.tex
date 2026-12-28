@@ -1,0 +1,297 @@
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=30mm,right=10mm]{geometry}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[breaklinks,hidelinks]{hyperref}
+
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{1.25cm}
+
+\captionsetup[figure]{name={Рисунок}, labelsep=endash}
+\captionsetup[table]{name={Таблица}, labelsep=endash, justification=raggedright, singlelinecheck=false}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{blue!70!black},
+  commentstyle=\itshape\color{green!45!black},
+  stringstyle=\color{red!60!black},
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+    {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+    {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+    {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+    {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+    {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1
+    {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+    {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+    {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+    {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+    {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+    {У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+    {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1
+    {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{\textemdash}}1 {№}{{\textnumero}}1
+}
+
+\newcommand{\screenshotbox}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.5cm}\small\textit{[Место для скриншота: #1]}\vspace{1.5cm}}}
+    \caption{#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% ================= ТИТУЛЬНЫЙ ЛИСТ =================
+\pagestyle{empty}
+\begin{center}
+  МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ \\
+  Федеральное государственное бюджетное образовательное учреждение высшего образования \\
+  «Вятский государственный университет» (ФГБОУ ВО «ВятГУ») \\
+  Факультет автоматики и вычислительной техники \\
+  Кафедра электронных вычислительных машин
+
+  \vspace*{32mm}
+
+  «Разработка Web-приложений» \\
+  \textbf{Практическая работа № 2} \\
+  «Обеспечение информационной безопасности» \\
+  (по курсовому проекту «Car DealerShip CRM»)
+\end{center}
+
+\vspace*{45mm}
+
+\noindent
+Выполнил студент группы ИВТб-3303-05-00 \hfill \underline{\hspace{25mm}} /Чудиновских А.В./ \\[6mm]
+Проверил преподаватель \hfill \underline{\hspace{25mm}} /Самоделкин П.А./
+
+\vfill
+\begin{center}
+  Киров \\
+  2026
+\end{center}
+
+\newpage
+\pagestyle{plain}
+\setcounter{page}{2}
+
+% ================= ЦЕЛЬ РАБОТЫ =================
+\section*{Цель работы}
+Изучить уровни эшелонированной защиты веб-приложения (СУБД, серверная часть, клиентская часть) и базовые меры информационной безопасности на каждом уровне; настроить разграничение прав доступа в PostgreSQL с защитой журнала аудита, реализовать защиту от типовых уязвимостей (SQL-инъекции, XSS, IDOR), а также внедрить обязательные правовые требования Роскомнадзора (152-ФЗ, 149-ФЗ) в курсовой проект «Car DealerShip CRM».
+
+% ================= ЗАДАНИЕ 1 =================
+\section{Инвентаризация персональных данных в проекте}
+
+В соответствии со ст. 5 Федерального закона № 152-ФЗ «О персональных данных» проведена инвентаризация всех таблиц базы данных \texttt{car\_dealership\_crm}, содержащих персональные данные субъектов (таблица~\ref{tab:pdn}).
+
+\begin{longtable}{|p{2.3cm}|p{3.0cm}|p{2.4cm}|p{3.2cm}|p{3.3cm}|}
+  \caption{Инвентаризация персональных данных в БД «Car DealerShip CRM»}\label{tab:pdn}\\
+  \hline
+  \textbf{Таблица БД} & \textbf{Поля} & \textbf{Категория данных} & \textbf{Цель сбора} & \textbf{Мера защиты} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Таблица БД} & \textbf{Поля} & \textbf{Категория данных} & \textbf{Цель сбора} & \textbf{Мера защиты} \\
+  \hline
+  \endhead
+  \texttt{users} & \texttt{login\_or\_phone}, \texttt{password\_hash}, \texttt{vk\_id} & Обычные ПДн, аутентификационные данные & Идентификация и вход в личный кабинет / CRM & Хеширование \texttt{bcrypt} (cost=10), UNIQUE, JWT 1ч, \texttt{DELETE /api/auth/me} \\
+  \hline
+  \texttt{clients} & \texttt{full\_name}, \texttt{phone}, \texttt{email}, \texttt{pd\_consent} & Обычные ПДн & Ведение карточек клиентов, заявок и связи & CHECK \texttt{pd\_consent = TRUE}, защита от IDOR, RBAC, каскадное удаление \\
+  \hline
+  \texttt{interactions} & \texttt{content}, \texttt{channel} & Обычные ПДн (переписка) & Омниканальный чат и история обращений & Проверка владельца (\texttt{assertClientAccess}), экранирование React \\
+  \hline
+  \texttt{bookings}, \texttt{deals} & \texttt{client\_id}, \texttt{vehicle\_vin}, \texttt{amount} & Производные данные клиента & Онлайн-бронь (24ч) и ведение сделок & Транзакции, FK, проверка ролей (\texttt{RolesGuard}) \\
+  \hline
+  \texttt{notifications} & \texttt{client\_id}, \texttt{channel}, \texttt{message} & Сервисные уведомления & Информирование о статусах брони и сделки & Параметризованные SQL, доступ только владельцу и персоналу \\
+  \hline
+  \texttt{audit\_logs} & \texttt{user\_id}, \texttt{ip}, \texttt{details}, \texttt{created\_at} & Технические данные (в связке с ПДн) & Регистрация событий ИБ и фактов согласия (ФСТЭК) & \texttt{REVOKE UPDATE, DELETE, TRUNCATE} на уровне СУБД \\
+  \hline
+\end{longtable}
+
+\textbf{Вывод по инвентаризации:} специальные категории ПДн (здоровье, биометрия, судимости) и избыточные данные (паспортные реквизиты, адрес прописки, дата рождения) в системе не собираются. Принципы минимизации («собираем только необходимое») и контролируемого хранения («известно расположение каждой записи ПДн») соблюдены полностью.
+
+% ================= ЗАДАНИЕ 2 =================
+\section{Безопасность на уровне СУБД (\texttt{CRM/sql/roles.sql})}
+
+Для реализации принципа наименьших привилегий и требования ФСТЭК России (Приказ № 21, РСБ — защита журнала регистрации событий безопасности от несанкционированного удаления) разработан скрипт \texttt{CRM/sql/roles.sql}. Создана отдельная роль приложения \texttt{crm\_app\_user} с минимально необходимыми правами и жёстким запретом на изменение, удаление и очистку таблицы \texttt{audit\_logs}.
+
+\begin{lstlisting}
+-- Создание роли приложения с минимальными привилегиями
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'crm_app_user') THEN
+        CREATE ROLE crm_app_user LOGIN PASSWORD 'AppUser_2026_ChangeMe';
+    END IF;
+END
+$$;
+
+REVOKE ALL ON SCHEMA public FROM crm_app_user;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM crm_app_user;
+
+GRANT USAGE ON SCHEMA public TO crm_app_user;
+GRANT SELECT ON roles TO crm_app_user;
+GRANT SELECT, INSERT, UPDATE, DELETE ON users, clients TO crm_app_user;
+GRANT SELECT, INSERT, UPDATE ON interactions, bookings, deals,
+      warranties, loyalty_accounts, notifications, loyalty_rules TO crm_app_user;
+
+-- Журнал аудита: только чтение и вставка, запрет удаления и очистки
+GRANT SELECT, INSERT ON audit_logs TO crm_app_user;
+REVOKE UPDATE, DELETE, TRUNCATE ON audit_logs FROM crm_app_user;
+REVOKE TRUNCATE ON ALL TABLES IN SCHEMA public FROM crm_app_user;
+\end{lstlisting}
+
+\textbf{Результат проверки в контейнере \texttt{crm\_postgres} (PostgreSQL 16):}
+\begin{lstlisting}
+$ docker exec crm_postgres psql -U crm_app_user -d car_dealership_crm \
+    -c "SELECT COUNT(*) FROM audit_logs;" -c "DELETE FROM audit_logs;"
+ count
+-------
+    71
+(1 row)
+
+ERROR:  permission denied for table audit_logs
+\end{lstlisting}
+
+\screenshotbox{Ошибка permission denied при попытке выполнить DELETE FROM audit\_logs от имени роли crm\_app\_user в pgAdmin4 / psql}{Проверка защиты журнала аудита \texttt{audit\_logs} на уровне СУБД}
+
+% ================= ЗАДАНИЕ 3 =================
+\section{Безопасность серверной и клиентской частей}
+
+Таблица соответствия реализованных мер безопасности серверной части (NestJS) и клиентской части (React) приведена в таблице~\ref{tab:backend-sec}.
+
+\begin{longtable}{|p{3.2cm}|p{5.5cm}|p{5.5cm}|}
+  \caption{Реализация мер информационной безопасности на бэкенде и фронтенде}\label{tab:backend-sec}\\
+  \hline
+  \textbf{Мера защиты} & \textbf{Реализация в проекте} & \textbf{Где в коде (файл, функция)} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Мера защиты} & \textbf{Реализация в проекте} & \textbf{Где в коде (файл, функция)} \\
+  \hline
+  \endhead
+  Хеширование паролей & Алгоритм \texttt{bcryptjs} (cost=10), сравнение через \texttt{bcrypt.compare}, открытые пароли не хранятся & \texttt{auth.service.ts} (\texttt{registerClient}, \texttt{clientLogin}, \texttt{staffLogin}); \texttt{loyalty-warranty.service.ts} (\texttt{createStaffUser}) \\
+  \hline
+  Параметризованные SQL-запросы & Все запросы используют плейсхолдеры \texttt{\$1, \$2, ...} драйвера \texttt{pg}; конкатенация строк исключена & \texttt{database.service.ts} (\texttt{query}, \texttt{transaction}) и все сервисы \\
+  \hline
+  Валидация на сервере & Глобальный \texttt{ValidationPipe} (\texttt{whitelist: true}, \texttt{forbidNonWhitelisted: true}) и DTO с декораторами \texttt{class-validator} & \texttt{main.ts}; \texttt{dto/*.dto.ts} (формат телефона, email, длина VIN=17, \texttt{pdConsent}) \\
+  \hline
+  Токены с ограниченным сроком жизни & JWT HS256: \texttt{accessToken} (1 час) + \texttt{refreshToken} (7 дней), передача строго в заголовке \texttt{Authorization: Bearer} & \texttt{auth.module.ts}; \texttt{auth.service.ts} (\texttt{buildAuthResponse}, \texttt{refresh}); \texttt{client/src/api/client.ts} \\
+  \hline
+  Защита от IDOR и RBAC & Ролевой гард \texttt{@Roles('client'|'manager'|'rop')} и сверка владельца ресурса \texttt{currentUser.clientId} & \texttt{roles.guard.ts}; \texttt{lead-crm.service.ts} (\texttt{assertClientAccess}); \texttt{booking.service.ts} (\texttt{cancelBooking}) \\
+  \hline
+  Регистрация событий ИБ (аудит) & Запись всех входов, ошибок входа, смен ролей, удалений ПДн и фактов согласия (\texttt{consentVersion}, IP, timestamp) & \texttt{audit.service.ts} (\texttt{log}) $\rightarrow$ таблица \texttt{audit\_logs} \\
+  \hline
+  Хранение секретов & Все пароли и ключи вынесены в \texttt{.env} (исключён в \texttt{.gitignore}), в репозитории только \texttt{.env.example} & \texttt{CRM/.gitignore}, \texttt{CRM/.env.example}, \texttt{ConfigService} \\
+  \hline
+  Защита фронтенда (XSS, HTTP-заголовки) & Автоматическое экранирование React без \texttt{dangerouslySetInnerHTML}; \texttt{helmet()} и ограниченный CORS; security-заголовки Nginx & \texttt{main.ts}; \texttt{docker/nginx/default.conf} (\texttt{X-Frame-Options}, \texttt{X-Content-Type-Options}) \\
+  \hline
+\end{longtable}
+
+% ================= ЗАДАНИЕ 4 =================
+\section{Правовые требования к сайту (Роскомнадзор, 152-ФЗ, 149-ФЗ)}
+
+В соответствии с требованиями Федерального закона № 152-ФЗ (в редакции изменений от 2025 г.) и ч. 2 ст. 10 Федерального закона № 149-ФЗ на веб-сайте «Car DealerShip CRM» внедрены все обязательные правовые элементы:
+\begin{enumerate}
+  \item \textbf{Отдельная страница «Политика конфиденциальности» (\texttt{/privacy}):} файл \texttt{PrivacyPolicyPage.tsx}, содержит реквизиты оператора, перечень ПДн, цели и правовые основания, сроки и локализацию в РФ, меры защиты, раздел о файлах cookies и права субъектов ПДн.
+  \item \textbf{Отдельная страница «Пользовательское соглашение» (\texttt{/terms}):} файл \texttt{TermsPage.tsx}, описывает правила сервиса, порядок 24-часового бронирования, ответственность сторон и порядок разрешения споров (отделена от согласия на ПДн).
+  \item \textbf{Отдельный документ «Согласие на обработку ПДн» (\texttt{/consent}) и пустой чекбокс:} файл \texttt{ConsentPage.tsx} и всплывающее окно \texttt{PdConsentModal.tsx} по клику на фразу «персональных данных». Чекбокс не отмечен по умолчанию; отправка формы регистрации (\texttt{AuthPage.tsx}) и заявки гостя (\texttt{VehicleDetailPage.tsx}) без отметки технически заблокирована на клиенте и на сервере; факт согласия (\texttt{consentVersion: 'v1.0'}, IP, дата/время) фиксируется в \texttt{audit\_logs}.
+  \item \textbf{Отдельный пустой чекбокс на рассылки (ст. 15 152-ФЗ):} чекбокс \texttt{priceDropSubscribe} («Подписаться на уведомления SMS/Gmail») вынесен отдельно от основного согласия и по умолчанию снят (\texttt{false}).
+  \item \textbf{Cookie-баннер (\texttt{CookieBanner.tsx}):} отображается при первом посещении сайта, разделяет cookies на \textit{Необходимые}, \textit{Аналитические} и \textit{Маркетинговые}, позволяет отказаться от аналитики («Только необходимые») и изменить настройки в любой момент из футера.
+  \item \textbf{Реквизиты владельца и ссылки в футере (\texttt{App.tsx}):} в подвале всех страниц указаны реквизиты владельца учебного проекта (Чудиновских А.В., гр. ИВТб-3303-05-00, ФГБОУ ВО «ВятГУ», г. Киров, ул. Московская, д. 36, \texttt{chudinovskikh.av@vyatsu.local}) и прямые ссылки на \texttt{/privacy}, \texttt{/consent}, \texttt{/terms} и «Настройки cookies».
+  \item \textbf{Механизм удаления учётной записи и отзыва согласия:} реализован эндпоинт \texttt{DELETE /api/auth/me} и кнопка «Удалить аккаунт и ПДн» с подтверждением в Личном кабинете (\texttt{ClientCabinetPage.tsx}).
+\end{enumerate}
+
+\screenshotbox{Страница «Политика конфиденциальности» (/privacy) и футер с реквизитами владельца и ссылками}{Правовые страницы и реквизиты владельца в футере}
+
+\screenshotbox{Форма регистрации с пустым чекбоксом согласия (кликабельная ссылка «персональных данных») и Cookie-баннер внизу экрана}{Форма с чекбоксом согласия 152-ФЗ и Cookie-баннер}
+
+% ================= ЗАДАНИЕ 5 =================
+\section{Итоговая таблица соответствия и самооценка}
+
+Сводная оценка соответствия проекта четырём уровням защиты (СУБД, бэкенд, фронтенд, правовые требования 152-ФЗ) представлена в таблице~\ref{tab:summary-sec}.
+
+\begin{longtable}{|p{2.3cm}|p{3.4cm}|p{4.3cm}|p{4.2cm}|}
+  \caption{Итоговая таблица соответствия требованиям ИБ}\label{tab:summary-sec}\\
+  \hline
+  \textbf{Уровень} & \textbf{Угроза} & \textbf{Принятая мера} & \textbf{Где реализовано} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Уровень} & \textbf{Угроза} & \textbf{Принятая мера} & \textbf{Где реализовано} \\
+  \hline
+  \endhead
+  СУБД (PostgreSQL) & Утечка паролей, удаление логов аудита, неконсистентные данные & Хеши \texttt{bcrypt}, роль \texttt{crm\_app\_user}, \texttt{REVOKE DELETE/TRUNCATE} на \texttt{audit\_logs}, ограничения PK/FK/CHECK & \texttt{sql/schema.sql}, \texttt{sql/roles.sql} \\
+  \hline
+  Бэкенд (NestJS) & SQL-инъекции, IDOR, подбор паролей, утечка секретов, невалидный ввод & Параметризованные запросы, \texttt{ValidationPipe}, \texttt{RolesGuard}, \texttt{assertClientAccess}, JWT 1ч + refresh, \texttt{.env} в \texttt{.gitignore} & \texttt{database.service.ts}, \texttt{auth.service.ts}, \texttt{lead-crm.service.ts}, \texttt{main.ts} \\
+  \hline
+  Фронтенд (React) & XSS, кликджекинг, обход форм & Автоэкранирование React, security-заголовки \texttt{helmet} и Nginx, дублирование валидации на сервере & \texttt{client/src/pages/*}, \texttt{docker/nginx/default.conf} \\
+  \hline
+  Правовые (152-ФЗ / РКН) & Обработка ПДн без согласия, отсутствие политики, cookies без уведомления & Страницы \texttt{/privacy}, \texttt{/terms}, \texttt{/consent}, пустые чекбоксы, аудит согласия, Cookie-баннер, реквизиты в футере, \texttt{DELETE /api/auth/me} & \texttt{App.tsx}, \texttt{CookieBanner.tsx}, \texttt{PrivacyPolicyPage.tsx}, \texttt{ConsentPage.tsx}, \texttt{AuthPage.tsx} \\
+  \hline
+\end{longtable}
+
+\textbf{Самооценка по чек-листу РКН:} все обязательные элементы (Политика конфиденциальности, отдельное Согласие с пустым чекбоксом и логированием, отдельный чекбокс рассылок, Пользовательское соглашение, Cookie-баннер, реквизиты в футере, механизм удаления аккаунта и шаблон HTTPS/TLS для VDS) реализованы в полном объёме.
+
+% ================= КОНТРОЛЬНЫЕ ВОПРОСЫ =================
+\section{Ответы на контрольные вопросы}
+
+\begin{enumerate}
+  \item \textbf{Почему проверка на стороне клиента не заменяет проверку на сервере? Как отправить запрос к API в обход формы?} \\
+  Клиентский код выполняется в браузере пользователя, который полностью подконтролен злоумышленнику: можно отключить JavaScript, изменить DOM или отправить прямой HTTP-запрос через \texttt{curl}, Postman, Swagger UI или консоль браузера. Поэтому клиентская валидация служит только для удобства, а серверная (\texttt{ValidationPipe}) является обязательной линией защиты.
+
+  \item \textbf{Чем хеширование отличается от шифрования? Почему пароли хранятся в виде хешей?} \\
+  Шифрование обратимо — зашифрованные данные можно расшифровать ключом. Криптографическое хеширование (\texttt{bcrypt} с уникальной солью) — одностороннее преобразование, из которого невозможно восстановить исходный пароль; при входе сравниваются хеши. При утечке БД хеши защищают пароли пользователей от раскрытия.
+
+  \item \textbf{Что такое принцип наименьших привилегий? Как он реализуется через GRANT/REVOKE в PostgreSQL?} \\
+  Это правило, согласно которому пользователь или приложение получает только те права, которые минимально необходимы для выполнения его функций. В PostgreSQL создаётся отдельная роль (\texttt{CREATE ROLE crm\_app\_user}), отзываются права по умолчанию (\texttt{REVOKE ALL}), выдаются точечные права (\texttt{GRANT SELECT, INSERT, UPDATE}) и явно запрещаются опасные операции (\texttt{REVOKE DELETE, TRUNCATE ON audit\_logs}).
+
+  \item \textbf{Что такое SQL-инъекция и как параметризованный запрос защищает от неё?} \\
+  SQL-инъекция — внедрение произвольных SQL-конструкций через пользовательский ввод при склейке строк. В параметризованных запросах (\texttt{\$1, \$2}) структура запроса компилируется отдельно от передаваемых значений, поэтому любой ввод (например, \texttt{admin' --}) трактуется СУБД исключительно как строковые данные.
+
+  \item \textbf{Что такое IDOR? Как проверить, что приложение защищено от него?} \\
+  IDOR (\textit{Insecure Direct Object Reference}) — уязвимость, позволяющая пользователю получить доступ к чужому объекту путём подстановки его идентификатора в URL или тело запроса. Проверка: авторизоваться под клиентом А и запросить \texttt{GET /api/clients/<id\_клиента\_Б>} или \texttt{PATCH /api/bookings/<чужой\_id>/cancel} — защищённый сервер обязан вернуть \texttt{403 Forbidden} (покрыто автотестами в \texttt{api.integration.spec.ts}).
+
+  \item \textbf{Чем аутентификация отличается от авторизации? Какая из них реализуется первой?} \\
+  Аутентификация устанавливает личность пользователя («кто вы?» — проверка логина/пароля и JWT в \texttt{JwtAuthGuard}), а авторизация проверяет его права на действие («что вам разрешено?» — проверка роли в \texttt{RolesGuard}). Первой всегда выполняется аутентификация.
+
+  \item \textbf{Что такое XSS? Почему вставка пользовательского ввода через innerHTML опасна?} \\
+  XSS (\textit{Cross-Site Scripting}) — внедрение вредоносного JavaScript-кода в страницу, который исполняется в браузере других пользователей (например, для кражи токенов). Свойство \texttt{innerHTML} (или \texttt{dangerouslySetInnerHTML} в React) вставляет строку как «сырой» HTML без экранирования тегов \texttt{<script>}, в отличие от стандартного JSX-вывода React, который автоматически экранирует спецсимволы.
+
+  \item \textbf{Зачем ограничивать срок жизни JWT? Где хранить токен на клиенте и почему?} \\
+  Ограниченный срок жизни access-токена (в проекте 1 час) сужает окно возможного злоупотребления при его перехвате, а refresh-токен обеспечивает удобное перевыпускание. На клиенте наиболее защищённым вариантом является \texttt{HttpOnly + Secure + SameSite} cookie (недоступна для JavaScript при XSS); в учебном SPA с \texttt{Authorization: Bearer} важно строго исключать XSS-уязвимости и передавать токен по HTTPS.
+
+  \item \textbf{С 1 сентября 2025 года согласие на обработку ПДн оформляется по новым правилам. Каким требованиям оно должно соответствовать на сайте?} \\
+  Согласие должно быть оформлено как отдельный документ (запрещено «прятать» его внутри оферты или пользовательского соглашения), подтверждаться самостоятельной установкой отметки в пустом чекбоксе (без предустановленной галочки), блокировать отправку формы без отметки, иметь прямую ссылку на полный текст согласия и фиксироваться в логах (IP, дата/время, версия текста).
+
+  \item \textbf{Перечислите обязательные элементы сайта, связанные с обработкой ПДн. Что считается нарушением: предустановленная галочка или объединение согласия с офертой?} \\
+  Обязательные элементы: Политика конфиденциальности, отдельное Согласие на обработку ПДн с пустым чекбоксом, отдельный чекбокс на рекламные рассылки, Пользовательское соглашение, Cookie-баннер, реквизиты владельца в футере, механизм удаления аккаунта/отзыва согласия, HTTPS и уведомление РКН. Нарушением (влекущим ничтожность согласия и штраф по ст. 13.11 КоАП РФ) являются \textbf{оба} варианта: и предустановленная галочка, и объединение согласия с офертой.
+\end{enumerate}
+
+% ================= ВЫВОД =================
+\section*{Вывод}
+В ходе практической работы № 2 в курсовом проекте «Car DealerShip CRM» выстроена эшелонированная система защиты на всех уровнях: на уровне СУБД внедрена роль наименьших привилегий \texttt{crm\_app\_user} с подтверждённым запретом удаления журнала \texttt{audit\_logs}; на уровне бэкенда и фронтенда обеспечена защита паролей (\texttt{bcrypt}), параметризация SQL, серверная валидация, RBAC и защита от IDOR/XSS; на сайте полностью реализованы правовые требования Роскомнадзора (152-ФЗ и 149-ФЗ).
+
+\end{document}

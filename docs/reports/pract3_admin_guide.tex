@@ -1,0 +1,429 @@
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=30mm,right=10mm]{geometry}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[breaklinks,hidelinks]{hyperref}
+
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{1.25cm}
+
+\captionsetup[figure]{name={Рисунок}, labelsep=endash}
+\captionsetup[table]{name={Таблица}, labelsep=endash, justification=raggedright, singlelinecheck=false}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+    {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+    {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+    {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+    {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+    {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1
+    {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+    {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+    {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+    {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+    {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+    {У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+    {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1
+    {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{\textemdash}}1 {№}{{\textnumero}}1
+}
+
+\newcommand{\screenshotbox}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\small\textit{[Место для скриншота: #1]}\vspace{1.2cm}}}
+    \caption{#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% ================= ТИТУЛЬНЫЙ ЛИСТ =================
+\pagestyle{empty}
+\begin{center}
+  МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ \\
+  Федеральное государственное бюджетное образовательное учреждение высшего образования \\
+  «Вятский государственный университет» (ФГБОУ ВО «ВятГУ») \\
+  Факультет автоматики и вычислительной техники \\
+  Кафедра электронных вычислительных машин
+
+  \vspace*{28mm}
+
+  \textbf{РУКОВОДСТВО АДМИНИСТРАТОРА} \\[4mm]
+  Веб-система «Car DealerShip CRM» \\
+  Версия 1.0 \\
+  (оформлено на основе ЕСПД: ГОСТ 19.503--79 и ГОСТ 19.505--79)
+\end{center}
+
+\vspace*{42mm}
+
+\noindent
+Разработчик: студент группы ИВТб-3303-05-00 \hfill \underline{\hspace{25mm}} /Чудиновских А.В./ \\[6mm]
+Проверил преподаватель \hfill \underline{\hspace{25mm}} /Самоделкин П.А./
+
+\vfill
+\begin{center}
+  Киров \\
+  2026
+\end{center}
+
+\newpage
+\pagestyle{plain}
+\setcounter{page}{2}
+
+\tableofcontents
+\newpage
+
+% ================= РАЗДЕЛ 1 =================
+\section{Общие сведения}
+
+\subsection{Назначение документа и системы}
+
+Настоящее Руководство администратора предназначено для системных администраторов и специалистов технической поддержки, обеспечивающих развёртывание, настройку, защиту данных, мониторинг и бесперебойное функционирование веб-системы \textbf{«Car DealerShip CRM»} (версия 1.0). Документ подготовлен на основе требований Единой системы программной документации (ГОСТ 19.503--79 «Руководство оператора» и ГОСТ 19.505--79 «Руководство системного программиста»).
+
+\subsection{Состав компонентов системы}
+
+Система построена по контейнерной микросервисно-модульной архитектуре (управление через Docker Compose) и объединяет три сервиса во внутренней изолированной сети \texttt{crm\_net} (драйвер \texttt{bridge}):
+
+\begin{table}[htbp]
+  \centering
+  \caption{Архитектурные компоненты «Car DealerShip CRM»}
+  \begin{tabular}{|p{3.1cm}|p{3.4cm}|p{2.3cm}|p{6.4cm}|}
+    \hline
+    \textbf{Контейнер} & \textbf{Стек / образ} & \textbf{Порт} & \textbf{Назначение} \\
+    \hline
+    \texttt{crm\_client} & Nginx + React 18 (Vite, Tailwind CSS) & \texttt{8080:80} (внешний) & Отдача статических файлов SPA и обратное проксирование запросов \texttt{/api/*} на сервер \texttt{crm\_server} \\
+    \hline
+    \texttt{crm\_server} & Node.js 20 + NestJS (TypeScript) & \texttt{3000} (внутр.) & Бизнес-логика CRM, REST API, JWT-аутентификация, RBAC, планировщик сброса броней, аудит безопасности \\
+    \hline
+    \texttt{crm\_postgres} & PostgreSQL 16 (\texttt{postgres:16-alpine}) & \texttt{5432} (внутр.) & Хранение клиентской БД (9 таблиц), постоянный том \texttt{pgdata}, инициализация \texttt{schema.sql} и \texttt{seed.sql} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Полномочия администратора}
+
+Администратор отвечает за установку и обновление контейнеров, хранение и ротацию секретов в \texttt{.env}, разграничение прав доступа на уровне СУБД и приложения, настройку регулярного резервного копирования PostgreSQL, проверку работоспособности восстановления из дампа и анализ журналов \texttt{docker logs} и \texttt{audit\_logs}.
+
+% ================= РАЗДЕЛ 2 =================
+\section{Условия эксплуатации}
+
+\subsection{Требования к серверу и программному окружению}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Минимальные и рекомендуемые требования к серверу}
+  \begin{tabular}{|p{4.4cm}|p{5.2cm}|p{5.6cm}|}
+    \hline
+    \textbf{Параметр} & \textbf{Минимальные (тест)} & \textbf{Рекомендуемые (прод)} \\
+    \hline
+    Операционная система & Ubuntu 22.04 LTS / Windows 10+ (Docker Desktop) & Ubuntu 24.04 LTS (x86\_64) \\
+    \hline
+    Процессор (CPU) & 2 vCPU & 4 vCPU \\
+    \hline
+    Оперативная память & 2 ГБ RAM & 4 ГБ RAM \\
+    \hline
+    Дисковое пространство & 10 ГБ SSD & 40 ГБ SSD (с учётом архива дампов БД) \\
+    \hline
+    Контейнеризация & Docker Engine 24+ и Docker Compose v2.20+ & Docker Engine 26+ и Docker Compose v2.24+ \\
+    \hline
+    Сетевые порты & TCP 8080 (HTTP локально) & TCP 80/443 (HTTPS через Nginx + Let's Encrypt); TCP 22 (SSH по ключам) \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Требования сетевой безопасности}
+
+Порт СУБД PostgreSQL (\texttt{5432}) и порт сервера приложений (\texttt{3000}) \textbf{не публикуются} на внешний интерфейс хоста в \texttt{docker-compose.yml} и доступны только внутри сети \texttt{crm\_net}. В промышленной эксплуатации перед контейнером \texttt{crm\_client} необходимо разместить внешний обратный прокси (Nginx / Caddy) с TLS 1.2/1.3 сертификатом Let's Encrypt и автоматическим перенаправлением HTTP $\rightarrow$ HTTPS.
+
+% ================= РАЗДЕЛ 3 =================
+\section{Установка и настройка}
+
+\subsection{Клонирование репозитория и настройка переменных окружения}
+
+\begin{enumerate}
+  \item Клонируйте репозиторий проекта и перейдите в каталог \texttt{CRM}:
+\begin{lstlisting}[language=bash]
+git clone https://github.com/<username>/car-dealership-crm.git
+cd car-dealership-crm/CRM
+\end{lstlisting}
+  \item Создайте рабочий файл конфигурации \texttt{.env} на основе шаблона \texttt{.env.example}:
+\begin{lstlisting}[language=bash]
+cp .env.example .env
+\end{lstlisting}
+  \item Отредактируйте \texttt{.env}, заменив демонстрационные значения \texttt{DB\_PASSWORD}, \texttt{JWT\_SECRET} и \texttt{JWT\_REFRESH\_SECRET} на криптостойкие случайные строки длиной не менее 32 символов (например, сгенерированные командой \texttt{openssl rand -hex 32}). Файл \texttt{.env} включён в \texttt{.gitignore} и не должен попадать в систему контроля версий.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Параметры конфигурации файла \texttt{.env}}
+  \begin{tabular}{|p{4.6cm}|p{4.4cm}|p{6.2cm}|}
+    \hline
+    \textbf{Переменная} & \textbf{Значение по умолчанию} & \textbf{Описание} \\
+    \hline
+    \texttt{DB\_NAME} & \texttt{car\_dealership\_crm} & Имя базы данных PostgreSQL \\
+    \hline
+    \texttt{DB\_USER} & \texttt{crm\_user} & Владелец БД при первичной инициализации \\
+    \hline
+    \texttt{DB\_PASSWORD} & \texttt{changeme\_db\_password} & Пароль БД (обязательно сменить в проде) \\
+    \hline
+    \texttt{JWT\_SECRET} & \textit{строка $\ge 32$ симв.} & Секрет подписи Access-токена (HS256) \\
+    \hline
+    \texttt{JWT\_EXPIRES\_IN} & \texttt{1h} & Время жизни Access-токена \\
+    \hline
+    \texttt{JWT\_REFRESH\_SECRET} & \textit{строка $\ge 32$ симв.} & Секрет подписи Refresh-токена \\
+    \hline
+    \texttt{JWT\_REFRESH\_EXPIRES\_IN} & \texttt{7d} & Время жизни Refresh-токена \\
+    \hline
+    \texttt{PORT} & \texttt{3000} & Внутренний порт NestJS API \\
+    \hline
+    \texttt{CLIENT\_URL} & \texttt{http://localhost:8080} & Разрешённый origin для CORS \\
+    \hline
+    \texttt{VIP\_DEFAULT\_THRESHOLD} & \texttt{3000000} & Порог авто-VIP по сумме выданных сделок (руб.) \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Сборка, запуск и проверка работоспособности}
+
+\begin{enumerate}
+  \item Запустите сборку и старт контейнеров в фоновом режиме:
+\begin{lstlisting}[language=bash]
+docker compose up -d --build
+\end{lstlisting}
+  \item При первом запуске PostgreSQL автоматически выполнит \texttt{sql/schema.sql} и \texttt{sql/seed.sql}. Убедитесь, что все три контейнера перешли в состояние \texttt{Up (healthy)}:
+\begin{lstlisting}[language=bash]
+docker compose ps
+\end{lstlisting}
+  \item Примените дополнительные миграции и скрипт разграничения прав СУБД (принцип наименьших привилегий):
+\begin{lstlisting}[language=bash]
+docker exec -i crm_postgres psql -U crm_user -d car_dealership_crm < server/migrations/002_add_deleted_at_column.sql
+docker exec -i crm_postgres psql -U crm_user -d car_dealership_crm < sql/roles.sql
+\end{lstlisting}
+  \item Проверьте доступность API через healthcheck-эндпоинт:
+\begin{lstlisting}[language=bash]
+curl -s http://localhost:8080/api/health
+\end{lstlisting}
+  Ожидаемый ответ: JSON со статусом \texttt{"status":"ok"} и подтверждением подключения к PostgreSQL.
+\end{enumerate}
+
+\screenshotbox{Вывод команд docker compose ps и curl http://localhost:8080/api/health}{Проверка состояния контейнеров после развёртывания}
+
+% ================= РАЗДЕЛ 4 =================
+\section{Управление пользователями и доступом}
+
+\subsection{Ролевая модель приложения (RBAC)}
+
+В таблице \texttt{users} поддерживаются три роли: \texttt{client} (клиент), \texttt{manager} (менеджер по продажам) и \texttt{rop} (руководитель отдела продаж / администратор бизнес-уровня). Доступ к эндпоинтам защищён декоратором \texttt{@Roles(...)} и гвардами \texttt{JwtAuthGuard} / \texttt{RolesGuard}.
+
+\subsection{Создание учётных записей и назначение ролей}
+
+\textbf{Способ 1 (через веб-интерфейс РОП):} авторизоваться под учётной записью с ролью \texttt{rop} (\texttt{rop@dealership.local}), открыть раздел \textbf{«Аналитика РОП»} $\rightarrow$ блок \textbf{«Добавить менеджера / сотрудника»}, указать email, пароль и роль (\texttt{manager} или \texttt{rop}). В таблице \textbf{«Управление ролями пользователей (RBAC)»} можно изменить роль любого существующего пользователя.
+
+\textbf{Способ 2 (через REST API):}
+\begin{lstlisting}[language=bash]
+curl -X POST http://localhost:8080/api/users \
+  -H "Authorization: Bearer <ROP_JWT_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"login":"manager3@dealership.local","password":"StrongPass2026!","role":"manager"}'
+\end{lstlisting}
+
+\subsection{Сброс пароля и блокировка пользователя через СУБД}
+
+Пароли хранятся исключительно в виде хэшей \texttt{bcryptjs} (10 раундов соли). Для экстренного сброса пароля сгенерируйте новый хэш в контейнере \texttt{crm\_server} и обновите запись в \texttt{crm\_postgres}:
+\begin{lstlisting}[language=bash]
+# 1. Генерация bcrypt-хэша нового пароля
+HASH=$(docker exec crm_server node -e \
+  "const b=require('bcryptjs'); console.log(b.hashSync('NewSecurePass2026!', 10));")
+
+# 2. Обновление хэша в таблице users
+docker exec crm_postgres psql -U crm_user -d car_dealership_crm \
+  -c "UPDATE users SET password_hash='${HASH}' WHERE login='manager@dealership.local';"
+\end{lstlisting}
+
+Для мягкой блокировки (отзыва доступа без потери истории сделок) установите флаг \texttt{deleted\_at} или обнулите пароль:
+\begin{lstlisting}[language=bash]
+docker exec crm_postgres psql -U crm_user -d car_dealership_crm \
+  -c "UPDATE users SET deleted_at = NOW(), password_hash = NULL WHERE login='blocked@dealership.local';"
+\end{lstlisting}
+
+\subsection{Разграничение привилегий на уровне СУБД (\texttt{sql/roles.sql})}
+
+В соответствии с требованиями Практической работы №2 скрипт \texttt{sql/roles.sql} создаёт ограниченную роль приложения \texttt{crm\_app\_user}: ей выданы права \texttt{SELECT, INSERT, UPDATE, DELETE} на рабочие таблицы, но для журнала безопасности \texttt{audit\_logs} права \texttt{UPDATE, DELETE, TRUNCATE} \textbf{отозваны} (разрешены только \texttt{SELECT} и \texttt{INSERT}). Это защищает журнал аудита от модификации даже при компрометации приложения.
+
+% ================= РАЗДЕЛ 5 =================
+\section{Резервное копирование и восстановление}
+
+\subsection{Создание резервной копии (\texttt{pg\_dump})}
+
+Для создания консистентного логического дампа базы данных \texttt{car\_dealership\_crm} используется утилита \texttt{pg\_dump} внутри контейнера \texttt{crm\_postgres}. Команда с ключами \texttt{--clean --if-exists} включает инструкции безопасного пересоздания объектов при восстановлении:
+
+\begin{lstlisting}[language=bash]
+mkdir -p ./backups
+docker exec crm_postgres pg_dump -U crm_user -d car_dealership_crm \
+  --clean --if-exists > "./backups/crm_backup_$(date +%Y%m%d_%H%M%S).sql"
+\end{lstlisting}
+
+В Windows PowerShell аналогичная команда выполняется так:
+\begin{lstlisting}[language=bash]
+New-Item -ItemType Directory -Force -Path .\backups | Out-Null
+$ts = Get-Date -Format "yyyyMMdd_HHmmss"
+docker exec crm_postgres pg_dump -U crm_user -d car_dealership_crm `
+  --clean --if-exists -f "/tmp/crm_backup_$ts.sql"
+docker cp "crm_postgres:/tmp/crm_backup_$ts.sql" ".\backups\crm_backup_$ts.sql"
+docker exec crm_postgres rm -f "/tmp/crm_backup_$ts.sql"
+\end{lstlisting}
+
+\subsection{Рекомендуемое расписание резервного копирования}
+
+На Linux-сервере рекомендуется добавить ежедневное задание в \texttt{crontab} (запуск в 03:00 ночи с хранением копий за последние 14 дней):
+\begin{lstlisting}[language=bash]
+0 3 * * * docker exec crm_postgres pg_dump -U crm_user -d car_dealership_crm --clean --if-exists | gzip > /var/backups/crm/crm_$(date +\%F).sql.gz
+15 3 * * * find /var/backups/crm -name "crm_*.sql.gz" -mtime +14 -delete
+\end{lstlisting}
+
+\subsection{Восстановление из резервной копии и проверка на пустой БД}
+
+Порядок восстановления рабочей базы данных из SQL-дампа:
+\begin{enumerate}
+  \item Остановите сервер приложений, чтобы исключить параллельную запись: \texttt{docker compose stop server}.
+  \item Загрузите дамп в PostgreSQL с остановкой при любой ошибке (\texttt{-v ON\_ERROR\_STOP=1}):
+\begin{lstlisting}[language=bash]
+docker exec -i crm_postgres psql -U crm_user -d car_dealership_crm \
+  -v ON_ERROR_STOP=1 < ./backups/crm_backup_20261229.sql
+\end{lstlisting}
+  \item Запустите сервер приложений: \texttt{docker compose start server}.
+\end{enumerate}
+
+\textbf{Практическая проверка на пустой БД (проведена на стенде):} для проверки корректности резервного копирования был снят дамп и развёрнут в чистую временную БД \texttt{car\_dealership\_crm\_restore\_test}:
+\begin{lstlisting}[language=bash]
+docker exec crm_postgres pg_dump -U crm_user -d car_dealership_crm --clean --if-exists -f /tmp/crm_backup_test.sql
+docker exec crm_postgres psql -U crm_user -d postgres -c "CREATE DATABASE car_dealership_crm_restore_test;"
+docker exec crm_postgres psql -U crm_user -d car_dealership_crm_restore_test -v ON_ERROR_STOP=1 -f /tmp/crm_backup_test.sql
+docker exec crm_postgres psql -U crm_user -d car_dealership_crm_restore_test -c "SELECT 'users' AS tbl, COUNT(*) FROM users UNION ALL SELECT 'clients', COUNT(*) FROM clients UNION ALL SELECT 'deals', COUNT(*) FROM deals UNION ALL SELECT 'audit_logs', COUNT(*) FROM audit_logs;"
+\end{lstlisting}
+
+Полученный результат подтвердил полное восстановление структуры и данных без единой ошибки (код возврата 0): \texttt{users = 6}, \texttt{clients = 7}, \texttt{deals = 8}, \texttt{audit\_logs = 71}. После проверки тестовая БД и временный файл были удалены.
+
+\screenshotbox{Вывод терминала: успешное выполнение pg\_dump, восстановление в чистую БД и подсчёт строк}{Практическая проверка восстановления резервной копии PostgreSQL}
+
+% ================= РАЗДЕЛ 6 =================
+\section{Мониторинг и журналы}
+
+\subsection{Просмотр журналов контейнеров}
+
+Все сервисы пишут структурированные журналы в стандартный вывод (\texttt{stdout}/\texttt{stderr}), управляемый движком Docker:
+\begin{lstlisting}[language=bash]
+# Последние 100 строк логов API-сервера в реальном времени
+docker compose logs -f --tail=100 server
+
+# Логи веб-сервера Nginx (доступ и ошибки проксирования)
+docker compose logs --tail=100 client
+
+# Логи СУБД PostgreSQL
+docker compose logs --tail=100 postgres
+\end{lstlisting}
+
+\subsection{Анализ журнала аудита безопасности (\texttt{audit\_logs})}
+
+Критически важные события (успешный и неуспешный вход, регистрация, смена ролей, перевод этапов сделок, оформление броней) фиксируются в неизменяемой таблице \texttt{audit\_logs}. Просмотр последних 20 событий безопасности:
+\begin{lstlisting}[language=bash]
+docker exec crm_postgres psql -U crm_user -d car_dealership_crm -c \
+  "SELECT id, created_at, actor_role, action, entity_type, ip_address FROM audit_logs ORDER BY created_at DESC LIMIT 20;"
+\end{lstlisting}
+
+\subsection{Контрольный чек-лист диагностики при сбое}
+
+При поступлении жалобы о недоступности системы администратор последовательно проверяет:
+\begin{enumerate}
+  \item Статус контейнеров и healthcheck: \texttt{docker compose ps}.
+  \item Свободное место на диске и потребление ОЗУ: \texttt{df -h} и \texttt{docker stats --no-stream}.
+  \item Ответ health-эндпоинта API: \texttt{curl -i http://localhost:8080/api/health}.
+  \item Наличие ошибок подключения к БД или исключений в \texttt{docker compose logs --tail=50 server}.
+\end{enumerate}
+
+% ================= РАЗДЕЛ 7 =================
+\section{Сообщения об ошибках}
+
+В таблице~\ref{tab:admin_errors} приведены типовые диагностические сообщения, коды HTTP/СУБД, их причины и регламентные действия администратора.
+
+\begin{longtable}{|p{3.6cm}|p{4.6cm}|p{7.0cm}|}
+  \caption{Коды ошибок и действия администратора} \label{tab:admin_errors} \\
+  \hline
+  \textbf{Код / сообщение} & \textbf{Причина} & \textbf{Действия администратора} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Код / сообщение} & \textbf{Причина} & \textbf{Действия администратора} \\
+  \hline
+  \endhead
+  \texttt{502 Bad Gateway} (Nginx) & Контейнер \texttt{crm\_server} остановлен, перезапускается или не успел инициализироваться & Проверить \texttt{docker compose ps} и \texttt{docker compose logs server}. При необходимости выполнить \texttt{docker compose restart server}. \\
+  \hline
+  \texttt{ECONNREFUSED 5432} / \texttt{password authentication failed} & Неверные учётные данные БД в \texttt{.env} либо контейнер \texttt{crm\_postgres} не готов & Сверить \texttt{DB\_USER}, \texttt{DB\_PASSWORD}, \texttt{DB\_NAME} в \texttt{.env} и контейнере \texttt{crm\_postgres}, проверить healthcheck \texttt{pg\_isready}. \\
+  \hline
+  \texttt{401 Unauthorized} / \texttt{jwt expired} & Истёк срок действия токена либо был изменён \texttt{JWT\_SECRET} & Если ошибка массовая после перезапуска — проверить стабильность \texttt{JWT\_SECRET} в \texttt{.env}; пользователям выполнить повторный вход. \\
+  \hline
+  \texttt{403 Forbidden} & Нарушение RBAC (пользователь пытается вызвать метод не своей роли) & Проверить роль пользователя в таблице \texttt{users} и запись события в \texttt{audit\_logs}. При необходимости скорректировать роль. \\
+  \hline
+  \texttt{400 Bad Request} (ValidationPipe) & Клиентский запрос не прошёл валидацию DTO (неверный формат поля или лишние свойства) & Проверить полезную нагрузку запроса в логах; при массовых отказах после релиза убедиться, что версии \texttt{crm\_client} и \texttt{crm\_server} синхронизированы. \\
+  \hline
+  \texttt{429 Too Many Requests} & Сработало ограничение частоты запросов (\texttt{ThrottlerModule}) — возможен брутфорс & Проверить IP-адрес в логах Nginx и \texttt{audit\_logs}; при атаке заблокировать источник на уровне файрвола (\texttt{ufw} / \texttt{fail2ban}). \\
+  \hline
+  \texttt{ERROR: permission denied for table audit\_logs} & Попытка выполнить \texttt{DELETE}/\texttt{UPDATE} в журнале аудита под ролью \texttt{crm\_app\_user} & Штатное срабатывание механизма защиты \texttt{roles.sql}. Расследовать источник запроса как потенциальный инцидент ИБ. \\
+  \hline
+  \texttt{Port 8080 is already allocated} & Порт 8080 занят другим процессом на хосте & Остановить конфликтующий сервис или изменить внешний порт в \texttt{docker-compose.yml} (например, \texttt{8081:80}). \\
+  \hline
+\end{longtable}
+
+% ================= РАЗДЕЛ 8 =================
+\section{Обновление системы}
+
+Обновление «Car DealerShip CRM» до новой версии выполняется по следующему регламенту с обязательным предварительным резервным копированием:
+
+\begin{enumerate}
+  \item \textbf{Создайте резервную копию БД} командой \texttt{pg\_dump} из раздела~5 и убедитесь, что файл дампа не пустой.
+  \item \textbf{Получите новую версию исходного кода} из репозитория:
+\begin{lstlisting}[language=bash]
+cd car-dealership-crm
+git fetch origin
+git pull origin main
+cd CRM
+\end{lstlisting}
+  \item \textbf{Сравните шаблон \texttt{.env.example} с вашим \texttt{.env}} и при появлении новых переменных окружения добавьте их в \texttt{.env}.
+  \item \textbf{Пересоберите и перезапустите контейнеры:}
+\begin{lstlisting}[language=bash]
+docker compose up -d --build
+\end{lstlisting}
+  \item \textbf{Примените новые SQL-миграции} (если в каталоге \texttt{server/migrations/} появились новые файлы):
+\begin{lstlisting}[language=bash]
+docker exec -i crm_postgres psql -U crm_user -d car_dealership_crm \
+  -v ON_ERROR_STOP=1 < server/migrations/<new_migration>.sql
+\end{lstlisting}
+  \item \textbf{Проверьте работоспособность:} убедитесь в статусе \texttt{healthy} через \texttt{docker compose ps}, проверьте \texttt{/api/health} и выполните тестовый вход в веб-интерфейс.
+  \item \textbf{План отката (при критической ошибке):} переключите репозиторий на предыдущий коммит (\texttt{git checkout <prev\_commit>}), восстановите БД из снятого на шаге~1 дампа и выполните \texttt{docker compose up -d --build}.
+\end{enumerate}
+
+\end{document}

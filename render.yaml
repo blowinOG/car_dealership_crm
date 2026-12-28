@@ -1,0 +1,35 @@
+# ==============================================================================
+# Render Blueprint для бесплатного деплоя Car DealerShip CRM (Free Web Service)
+# Инструкция:
+#   1. Загрузите содержимое папки CRM в GitHub-репозиторий.
+#   2. Создайте бесплатную БД PostgreSQL на https://neon.tech и скопируйте Connection String.
+#   3. На https://render.com нажмите New -> Blueprint -> выберите ваш репозиторий.
+#   4. Вставьте строку подключения Neon в переменную DATABASE_URL и нажмите Apply.
+# ==============================================================================
+services:
+  - type: web
+    name: car-dealership-crm
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_INIT_DB
+        value: "true"
+      - key: DB_SSL
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1h
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      - key: VIP_DEFAULT_THRESHOLD
+        value: "3000000"

@@ -1,0 +1,348 @@
+\documentclass[oneside,a4paper,14pt]{extarticle}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=30mm,right=10mm]{geometry}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[breaklinks,hidelinks]{hyperref}
+
+\renewcommand\baselinestretch{1.33}\normalsize
+\setlength{\parindent}{1.25cm}
+
+\captionsetup[figure]{name={Рисунок}, labelsep=endash}
+\captionsetup[table]{name={Таблица}, labelsep=endash, justification=raggedright, singlelinecheck=false}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% Настройка listings с полной поддержкой кириллицы для pdfLaTeX (Overleaf)
+\lstset{
+  language=SQL,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{blue!70!black},
+  commentstyle=\itshape\color{green!45!black},
+  stringstyle=\color{red!60!black},
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+    {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+    {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+    {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+    {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+    {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1
+    {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+    {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+    {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+    {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+    {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+    {У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+    {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1
+    {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+    {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {—}{{\textemdash}}1 {№}{{\textnumero}}1
+}
+
+\newcommand{\screenshotbox}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.6cm}\small\textit{[Место для скриншота: #1]}\vspace{1.6cm}}}
+    \caption{#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% ================= ТИТУЛЬНЫЙ ЛИСТ =================
+\pagestyle{empty}
+\begin{center}
+  МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ \\
+  Федеральное государственное бюджетное образовательное учреждение высшего образования \\
+  «Вятский государственный университет» (ФГБОУ ВО «ВятГУ») \\
+  Факультет автоматики и вычислительной техники \\
+  Кафедра электронных вычислительных машин
+
+  \vspace*{32mm}
+
+  «Разработка Web-приложений» \\
+  \textbf{Практическая работа № 1} \\
+  «Реляционные базы данных, SQL и проектирование БД» \\
+  (по курсовому проекту «Car DealerShip CRM»)
+\end{center}
+
+\vspace*{45mm}
+
+\noindent
+Выполнил студент группы ИВТб-3303-05-00 \hfill \underline{\hspace{25mm}} /Чудиновских А.В./ \\[6mm]
+Проверил преподаватель \hfill \underline{\hspace{25mm}} /Самоделкин П.А./
+
+\vfill
+\begin{center}
+  Киров \\
+  2026
+\end{center}
+
+\newpage
+\pagestyle{plain}
+\setcounter{page}{2}
+
+% ================= ЦЕЛЬ РАБОТЫ =================
+\section*{Цель работы}
+Изучить принципы реляционных баз данных, нормализацию (1НФ--3НФ), типы связей и SQL-запросы в СУБД PostgreSQL 16. Спроектировать схему базы данных для курсового проекта «Car DealerShip CRM», создать SQL-скрипты развёртывания, заполнения тестовыми данными, выполнить набор аналитических и операционных SQL-запросов и разработать последовательные SQL-миграции.
+
+% ================= ЗАДАНИЕ 1 =================
+\section{Проектирование ER-диаграммы и нормализация схемы БД}
+
+База данных проекта \textbf{«Car DealerShip CRM»} проектируется для СУБД \textbf{PostgreSQL 16} и охватывает клиентский контур CRM автосалона (без складского ERP-учёта: данные автомобилей и их статусы поступают по уникальному 17-символьному ключу \texttt{vehicle\_vin} из внешнего сервиса-заглушки \texttt{CatalogStubService}).
+
+В состав спроектированной базы данных входят 11 таблиц (9 основных предметных таблиц CRM и 2 служебные таблицы — конструктор правил лояльности и журнал аудита безопасности). Сводное описание таблиц приведено в таблице~\ref{tab:tables}.
+
+\begin{longtable}{|p{2.9cm}|p{5.5cm}|p{5.8cm}|}
+  \caption{Состав таблиц базы данных «Car DealerShip CRM»}\label{tab:tables}\\
+  \hline
+  \textbf{Таблица} & \textbf{Назначение} & \textbf{Ключи и основные связи} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Таблица} & \textbf{Назначение} & \textbf{Ключи и основные связи} \\
+  \hline
+  \endhead
+  \texttt{roles} & Справочник ролей доступа (\texttt{client}, \texttt{manager}, \texttt{rop}) & PK \texttt{role\_id} (UUID), UNIQUE \texttt{name} \\
+  \hline
+  \texttt{users} & Учётные записи сотрудников и авторизованных клиентов & PK \texttt{user\_id}, FK \texttt{role\_id} $\rightarrow$ \texttt{roles} (1:N), UNIQUE \texttt{login\_or\_phone}, \texttt{vk\_id} \\
+  \hline
+  \texttt{clients} & Карточки клиентов и лидов (с флагом согласия ФЗ-152) & PK \texttt{client\_id}, FK \texttt{user\_id} $\rightarrow$ \texttt{users} (1:1, NULL для лидов), CHECK \texttt{pd\_consent = TRUE} \\
+  \hline
+  \texttt{interactions} & История коммуникаций и омниканальный чат (чат, VK, SMS, Email, заметки) & PK \texttt{interaction\_id}, FK \texttt{client\_id} $\rightarrow$ \texttt{clients} (1:N), FK \texttt{manager\_id} $\rightarrow$ \texttt{users} \\
+  \hline
+  \texttt{bookings} & Онлайн-бронирования по VIN с таймером автоотмены 24 часа & PK \texttt{booking\_id}, FK \texttt{client\_id} $\rightarrow$ \texttt{clients} (1:N), CHECK \texttt{char\_length(vehicle\_vin) = 17} \\
+  \hline
+  \texttt{deals} & Сделки 6-этапной Канбан-воронки продаж & PK \texttt{deal\_id}, FK \texttt{client\_id}, FK \texttt{manager\_id}, FK \texttt{booking\_id} (NULL) \\
+  \hline
+  \texttt{warranties} & Гарантийные обязательства по выданным сделкам & PK \texttt{warranty\_id}, UNIQUE FK \texttt{deal\_id} $\rightarrow$ \texttt{deals} (1:1), CHECK \texttt{end\_date >= start\_date} \\
+  \hline
+  \texttt{loyalty\_accounts} & Бонусные счета и уровни (\texttt{Standard}/\texttt{VIP}) & PK \texttt{loyalty\_id}, UNIQUE FK \texttt{client\_id} $\rightarrow$ \texttt{clients} (1:1) \\
+  \hline
+  \texttt{notifications} & Журнал сервисных уведомлений (VK, SMS, Email, PUSH) & PK \texttt{notification\_id}, FK \texttt{client\_id} $\rightarrow$ \texttt{clients} (1:N) \\
+  \hline
+  \texttt{loyalty\_rules} & Конструктор правил VIP и гарантий (настраивается РОП) & PK \texttt{rule\_id}, поля \texttt{vip\_threshold}, \texttt{vip\_warranty\_months}, \texttt{base\_warranty\_months}, \texttt{bonus\_rate\_pct} \\
+  \hline
+  \texttt{audit\_logs} & Журнал регистрации событий безопасности (ФСТЭК) & PK \texttt{log\_id}, FK \texttt{user\_id} $\rightarrow$ \texttt{users}, поле \texttt{details} (JSONB) \\
+  \hline
+\end{longtable}
+
+\textbf{Обоснование нормализации (3НФ):}
+\begin{itemize}
+  \item \textbf{1НФ:} все атрибуты таблиц атомарны, отсутствуют повторяющиеся группы и списки значений в одной ячейке (история сообщений вынесена в \texttt{interactions}, уведомления — в \texttt{notifications}).
+  \item \textbf{2НФ:} каждая таблица имеет суррогатный первичный ключ типа \texttt{UUID} (\texttt{gen\_random\_uuid()}), поэтому частичная зависимость от составного ключа исключена.
+  \item \textbf{3НФ:} отсутствуют транзитивные зависимости неключевых атрибутов — справочник ролей вынесен в отдельную таблицу \texttt{roles}, параметры программы лояльности вынесены в \texttt{loyalty\_accounts} и \texttt{loyalty\_rules}, а гарантийные сроки — в \texttt{warranties}.
+\end{itemize}
+
+\screenshotbox{ER-диаграмма базы данных car\_dealership\_crm из pgAdmin4 / dbdiagram.io}{ER-диаграмма базы данных «Car DealerShip CRM»}
+
+% ================= ЗАДАНИЕ 2 И 3 =================
+\section{Создание таблиц, индексов и заполнение тестовыми данными}
+
+Полный скрипт создания структуры базы данных и индексов размещён в файле репозитория \texttt{CRM/sql/schema.sql}, а скрипт заполнения начальными тестовыми данными (роли, демо-сотрудники с bcrypt-хешами паролей, клиенты, сделки, сообщения и правила лояльности) — в файле \texttt{CRM/sql/seed.sql}.
+
+В схеме активно применяются ограничения целостности на уровне СУБД:
+\begin{itemize}
+  \item \texttt{PRIMARY KEY} и \texttt{FOREIGN KEY} с продуманной политикой \texttt{ON DELETE CASCADE / SET NULL / RESTRICT};
+  \item \texttt{CHECK}-ограничения для перечисляемых статусов (\texttt{stage}, \texttt{status}, \texttt{tier}, \texttt{channel}), неотрицательных сумм (\texttt{amount >= 0}), длины VIN (\texttt{char\_length(vehicle\_vin) = 17}) и обязательности согласия ФЗ-152 (\texttt{pd\_consent = TRUE});
+  \item 7 пользовательских B-tree индексов для ускорения частых выборок и соединений (\texttt{idx\_clients\_phone}, \texttt{idx\_deals\_stage}, \texttt{idx\_bookings\_expires\_at}, \texttt{idx\_bookings\_vehicle\_vin}, \texttt{idx\_interactions\_client\_id}, \texttt{idx\_notifications\_client\_id}, \texttt{idx\_audit\_logs\_created\_at}).
+\end{itemize}
+
+Фрагмент скрипта \texttt{CRM/sql/schema.sql} (таблицы сделок, броней и индексы):
+\begin{lstlisting}
+CREATE TABLE IF NOT EXISTS bookings (
+    booking_id  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    client_id   UUID NOT NULL REFERENCES clients(client_id) ON DELETE CASCADE,
+    vehicle_vin VARCHAR(17) NOT NULL CHECK (char_length(vehicle_vin) = 17),
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    expires_at  TIMESTAMPTZ NOT NULL,
+    status      VARCHAR(20) NOT NULL DEFAULT 'active'
+                CHECK (status IN ('active', 'confirmed', 'expired', 'cancelled'))
+);
+
+CREATE TABLE IF NOT EXISTS deals (
+    deal_id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    client_id   UUID NOT NULL REFERENCES clients(client_id) ON DELETE CASCADE,
+    manager_id  UUID NULL REFERENCES users(user_id) ON DELETE SET NULL,
+    booking_id  UUID NULL REFERENCES bookings(booking_id) ON DELETE SET NULL,
+    vehicle_vin VARCHAR(17) NOT NULL CHECK (char_length(vehicle_vin) = 17),
+    stage       VARCHAR(30) NOT NULL DEFAULT 'new_lead'
+                CHECK (stage IN ('new_lead', 'qualified', 'test_drive',
+                                 'booking_payment', 'preparation', 'delivered')),
+    amount      NUMERIC(12, 2) NOT NULL DEFAULT 0 CHECK (amount >= 0),
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_deals_stage ON deals(stage);
+CREATE INDEX IF NOT EXISTS idx_bookings_expires_at ON bookings(expires_at);
+\end{lstlisting}
+
+\screenshotbox{Дерево таблиц в pgAdmin4 (Schemas -> public -> Tables) и результат SELECT * FROM clients}{Созданные таблицы и тестовые данные в pgAdmin4}
+
+% ================= ЗАДАНИЕ 4 =================
+\section{Выполнение SQL-запросов (\texttt{CRM/sql/queries.sql})}
+
+Для проверки работы с базой данных подготовлен и выполнен в PostgreSQL 16 файл \texttt{CRM/sql/queries.sql}, содержащий все 10 требуемых категорий запросов. Все запросы выполнены без ошибок (\texttt{ON\_ERROR\_STOP=1}, код возврата \texttt{0}).
+
+\begin{lstlisting}
+-- 1. SELECT с фильтрацией и сортировкой (новые лиды сверху)
+SELECT deal_id, vehicle_vin, stage, amount, created_at
+FROM deals
+WHERE stage = 'new_lead'
+ORDER BY created_at DESC;
+
+-- 2. INNER JOIN: сделки вместе с ФИО, телефоном и email клиентов
+SELECT d.deal_id, d.vehicle_vin, d.stage, d.amount,
+       c.full_name AS client_name, c.phone AS client_phone, c.email AS client_email
+FROM deals d
+INNER JOIN clients c ON c.client_id = d.client_id
+ORDER BY d.created_at DESC;
+
+-- 3. Тройной JOIN: взаимодействия + клиент + менеджер + его роль
+SELECT i.interaction_id, i.channel, i.content, i.created_at,
+       c.full_name AS client_name,
+       u.login_or_phone AS manager_login,
+       r.name AS manager_role
+FROM interactions i
+INNER JOIN clients c ON c.client_id = i.client_id
+LEFT JOIN users u    ON u.user_id = i.manager_id
+LEFT JOIN roles r    ON r.role_id = u.role_id
+ORDER BY i.created_at DESC;
+
+-- 4. LEFT JOIN + GROUP BY: количество и сумма сделок по каждому клиенту (включая 0)
+SELECT c.full_name, c.phone,
+       COUNT(d.deal_id) AS deals_count,
+       COALESCE(SUM(d.amount), 0) AS total_deals_amount
+FROM clients c
+LEFT JOIN deals d ON d.client_id = c.client_id
+GROUP BY c.client_id, c.full_name, c.phone
+ORDER BY deals_count DESC, c.full_name ASC;
+
+-- 5. GROUP BY: распределение сделок и выручки по этапам воронки
+SELECT stage, COUNT(*) AS deals_count, SUM(amount) AS stage_amount
+FROM deals
+GROUP BY stage
+ORDER BY deals_count DESC;
+
+-- 6. ILIKE: регистронезависимый поиск клиентов по ФИО или email
+SELECT client_id, full_name, phone, email, client_type
+FROM clients
+WHERE full_name ILIKE '%иван%' OR COALESCE(email, '') ILIKE '%example%';
+
+-- 7. LIMIT / OFFSET: пагинация (вторая страница по 5 записей)
+SELECT client_id, full_name, phone, client_type, created_at
+FROM clients
+ORDER BY created_at DESC
+LIMIT 5 OFFSET 5;
+
+-- 8. UPDATE (в транзакции с откатом для сохранности демо-данных)
+BEGIN;
+UPDATE deals SET stage = 'qualified'
+WHERE deal_id = (SELECT deal_id FROM deals ORDER BY created_at DESC LIMIT 1)
+RETURNING deal_id, vehicle_vin, stage;
+ROLLBACK;
+
+-- 9. DELETE (демонстрация каскадного удаления связанных записей в транзакции)
+BEGIN;
+DELETE FROM clients
+WHERE client_id = (SELECT client_id FROM clients ORDER BY created_at DESC LIMIT 1)
+RETURNING client_id, full_name;
+ROLLBACK;
+
+-- 10. Клиент с наибольшим количеством сделок (ORDER BY + LIMIT 1)
+SELECT c.full_name, c.phone,
+       COUNT(d.deal_id) AS deals_count,
+       COALESCE(SUM(d.amount), 0) AS total_amount
+FROM clients c
+INNER JOIN deals d ON d.client_id = c.client_id
+GROUP BY c.client_id, c.full_name, c.phone
+ORDER BY deals_count DESC, total_amount DESC
+LIMIT 1;
+\end{lstlisting}
+
+\screenshotbox{Результаты выполнения запросов JOIN, GROUP BY и ILIKE из queries.sql в pgAdmin4}{Выполнение запросов из файла \texttt{queries.sql}}
+
+% ================= ЗАДАНИЕ 5 =================
+\section{SQL-миграции структуры базы данных}
+
+В каталоге \texttt{CRM/server/migrations/} подготовлены две последовательные идемпотентные SQL-миграции:
+\begin{enumerate}
+  \item \texttt{001\_init.sql} — создание всех 11 таблиц CRM, ограничений целостности и базовых индексов;
+  \item \texttt{002\_add\_deleted\_at\_column.sql} — добавление поддержки мягкого удаления (\textit{soft delete}) через колонку \texttt{deleted\_at} в ключевых таблицах \texttt{users}, \texttt{clients}, \texttt{deals} и индексов для ускорения фильтрации активных записей.
+\end{enumerate}
+
+Листинг миграции \texttt{CRM/server/migrations/002\_add\_deleted\_at\_column.sql}:
+\begin{lstlisting}
+-- Миграция 002: добавление поддержки мягкого удаления (soft delete)
+ALTER TABLE users   ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ DEFAULT NULL;
+ALTER TABLE clients ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ DEFAULT NULL;
+ALTER TABLE deals   ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ DEFAULT NULL;
+
+-- Индексы для быстрого поиска неудалённых (активных) записей
+CREATE INDEX IF NOT EXISTS idx_users_deleted_at   ON users(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_clients_deleted_at ON clients(deleted_at);
+CREATE INDEX IF NOT EXISTS idx_deals_deleted_at   ON deals(deleted_at);
+\end{lstlisting}
+
+При применении миграции \texttt{002\_add\_deleted\_at\_column.sql} к работающей базе данных \texttt{car\_dealership\_crm} в контейнере \texttt{crm\_postgres} выполнены команды \texttt{ALTER TABLE} (3 раза) и \texttt{CREATE INDEX} (3 раза) без потери существующих данных.
+
+\screenshotbox{Структура таблиц users, clients и deals после применения миграций 001 и 002 (наличие столбца deleted\_at)}{Структура таблиц после применения миграции \texttt{002\_add\_deleted\_at\_column.sql}}
+
+% ================= КОНТРОЛЬНЫЕ ВОПРОСЫ =================
+\section{Ответы на контрольные вопросы}
+
+\begin{enumerate}
+  \item \textbf{Что такое первичный ключ? Может ли он быть NULL?} \\
+  Первичный ключ (Primary Key, PK) — это столбец или набор столбцов, однозначно идентифицирующий каждую строку таблицы. Значение первичного ключа не может повторяться и не может быть \texttt{NULL} (сочетает свойства \texttt{UNIQUE} и \texttt{NOT NULL}).
+
+  \item \textbf{Что такое внешний ключ? Что произойдёт при удалении записи, на которую ссылается внешний ключ, если указано ON DELETE CASCADE?} \\
+  Внешний ключ (Foreign Key, FK) — это столбец, ссылающийся на первичный (или уникальный) ключ другой таблицы для обеспечения ссылочной целостности. При политике \texttt{ON DELETE CASCADE} удаление родительской записи автоматически удаляет все связанные с ней дочерние строки (например, удаление клиента из \texttt{clients} удаляет его сделки, брони и переписку).
+
+  \item \textbf{Чем отличается INNER JOIN от LEFT JOIN?} \\
+  \texttt{INNER JOIN} возвращает только те строки, для которых найдены совпадения в обеих таблицах. \texttt{LEFT JOIN} возвращает все строки из левой таблицы, а для тех строк, которым не нашлось пары в правой таблице, подставляет \texttt{NULL} (это позволяет, например, увидеть клиентов с 0 сделок).
+
+  \item \textbf{Что такое нормализация? В чём разница между 1НФ и 3НФ?} \\
+  Нормализация — процесс приведения структуры БД к виду, устраняющему избыточность данных и аномалии обновления/вставки/удаления. 1НФ требует атомарности всех значений и отсутствия повторяющихся групп, а 3НФ дополнительно требует выполнения 2НФ и отсутствия транзитивных зависимостей между неключевыми атрибутами (все неключевые поля должны зависеть только от первичного ключа).
+
+  \item \textbf{Для чего нужен индекс? На каких полях стоит создавать индексы?} \\
+  Индекс — вспомогательная структура данных (чаще всего B-tree), ускоряющая поиск, фильтрацию и сортировку строк без полного сканирования таблицы (Seq Scan). Индексы создают на полях, часто используемых в \texttt{WHERE}, \texttt{JOIN}, \texttt{ORDER BY} и внешних ключах (первичные и \texttt{UNIQUE}-ключи индексируются автоматически).
+
+  \item \textbf{Чем отличается VARCHAR(100) от TEXT?} \\
+  \texttt{VARCHAR(100)} ограничивает длину строки максимум 100 символами и проверяет это ограничение при записи (подходит для логинов, ФИО, телефонов), а \texttt{TEXT} хранит строку произвольной длины без искусственного лимита (подходит для текстов сообщений, заметок, хешей). В PostgreSQL производительность обоих типов одинакова.
+
+  \item \textbf{Что такое миграция и зачем нужны файлы миграций?} \\
+  Миграция — это версионированный SQL-скрипт, описывающий инкрементальное изменение схемы БД (создание таблиц, добавление колонок, индексов). Миграции позволяют воспроизводимо, последовательно и безопасно обновлять структуру БД на всех серверах и машинах разработчиков без потери данных.
+
+  \item \textbf{Как реализовать связь «многие ко многим» в реляционной БД?} \\
+  Через промежуточную (связующую) таблицу, содержащую внешние ключи на обе связываемые таблицы и составной первичный ключ из пары этих внешних ключей (или суррогатный PK + ограничение \texttt{UNIQUE} на пару ключей).
+
+  \item \textbf{Что делает запрос GROUP BY? Приведите пример.} \\
+  \texttt{GROUP BY} объединяет строки с одинаковыми значениями указанных столбцов в группы для вычисления агрегатных функций (\texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MAX}, \texttt{MIN}). Пример из проекта: \texttt{SELECT stage, COUNT(*), SUM(amount) FROM deals GROUP BY stage;} — подсчитывает число сделок и сумму на каждом этапе воронки.
+
+  \item \textbf{Какие типы данных PostgreSQL подходят для хранения: email, пароля (хеша), описания задачи, цены, даты создания?} \\
+  Email — \texttt{VARCHAR(255)}; хеш пароля — \texttt{TEXT} или \texttt{VARCHAR(255)}; описание/сообщение — \texttt{TEXT}; цена — \texttt{NUMERIC(12, 2)} (фиксированная точность без ошибок округления); дата и время создания — \texttt{TIMESTAMPTZ} (\texttt{TIMESTAMP WITH TIME ZONE}).
+\end{enumerate}
+
+% ================= ВЫВОД =================
+\section*{Вывод}
+В ходе практической работы № 1 была спроектирована нормализованная до 3НФ реляционная база данных \texttt{car\_dealership\_crm} из 11 таблиц для СУБД PostgreSQL 16, созданы скрипты структуры (\texttt{schema.sql}) и начальных данных (\texttt{seed.sql}), разработан и проверен комплекс из 10 SQL-запросов (\texttt{queries.sql}), а также выполнены две последовательные SQL-миграции (\texttt{001\_init.sql} и \texttt{002\_add\_deleted\_at\_column.sql}).
+
+\end{document}
